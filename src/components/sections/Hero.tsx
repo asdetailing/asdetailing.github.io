@@ -1,28 +1,16 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, MapPin, ShieldCheck, Sparkles, Star } from 'lucide-react';
 import { lazy, Suspense } from 'react';
+import { MobileStageFallback, StageFallback } from './HeroStageFallback';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import ShimmerButton from '../ui/ShimmerButton';
 import Spotlight from '../ui/Spotlight';
 import { CONTACTS } from '../../data/services';
 import { telHref } from '../../lib/format';
 
-// Сцену в hero грузим только на широких экранах: на телефоне полноценная
-// 3D-студия находится отдельной секцией ниже.
+// Сцену в hero грузим только на широких экранах: на телефоне второй
+// WebGL-контекст не нужен, там силуэт-SVG и полноценная студия ниже.
 const CarStage = lazy(() => import('../3d/CarStage'));
-
-function StageFallback() {
-  return (
-    <div className="relative grid h-[420px] w-full place-items-center sm:h-[520px] lg:h-[600px]">
-      <div className="flex flex-col items-center gap-3 text-center">
-        <span className="h-10 w-10 animate-pulse rounded-full border border-amber/40 bg-amber/10" />
-        <span className="text-[11px] uppercase tracking-[0.22em] text-white/30">
-          Загрузка 3D-студии
-        </span>
-      </div>
-    </div>
-  );
-}
 
 const STATS = [
   { value: '5.0', label: 'рейтинг на картах', icon: Star },
@@ -144,7 +132,7 @@ export default function Hero() {
                   <CarStage />
                 </Suspense>
               ) : (
-                <StageFallback />
+                <MobileStageFallback />
               )}
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink to-transparent" />
             </div>
