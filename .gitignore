@@ -1,0 +1,19 @@
+# зависимости
+node_modules
+# сборка
+dist
+dist-ssr
+# кэши
+.vite
+.cache
+*.local
+# редакторы и ОС
+.DS_Store
+Thumbs.db
+.idea
+.vscode/*
+!.vscode/extensions.json
+# логи
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
