@@ -142,6 +142,81 @@
     <link rel="stylesheet" href="./shell.css" />
 
     <script>
+      // Мини-полифилы для старых iOS/Safari: сборка не таргетирует Safari ниже 15,
+      // а методы ниже отсутствуют в iOS 15.0–15.3 и валят весь React-бандл.
+      (function () {
+        if (!Array.prototype.at) {
+          Object.defineProperty(Array.prototype, 'at', {
+            configurable: true,
+            writable: true,
+            value: function (n) {
+              n = Math.trunc(n) || 0;
+              if (n < 0) n += this.length;
+              return n < 0 || n >= this.length ? undefined : this[n];
+            },
+          });
+        }
+        if (!String.prototype.at) {
+          Object.defineProperty(String.prototype, 'at', {
+            configurable: true,
+            writable: true,
+            value: function (n) {
+              n = Math.trunc(n) || 0;
+              if (n < 0) n += this.length;
+              return n < 0 || n >= this.length ? undefined : this.charAt(n);
+            },
+          });
+        }
+        if (!Object.hasOwn) {
+          Object.hasOwn = function (obj, key) {
+            return Object.prototype.hasOwnProperty.call(obj, key);
+          };
+        }
+        if (!String.prototype.replaceAll) {
+          String.prototype.replaceAll = function (search, repl) {
+            if (search instanceof RegExp) {
+              if (!search.global) throw new TypeError('replaceAll must be called with a global RegExp');
+              return this.replace(search, repl);
+            }
+            return this.split(String(search)).join(repl);
+          };
+        }
+        if (!Object.fromEntries) {
+          Object.fromEntries = function (iter) {
+            var out = {};
+            for (var i = 0; i < iter.length; i++) out[iter[i][0]] = iter[i][1];
+            return out;
+          };
+        }
+        if (!window.requestIdleCallback) {
+          window.requestIdleCallback = function (cb) {
+            return setTimeout(function () {
+              cb({ didTimeout: false, timeRemaining: function () { return 1; } });
+            }, 1);
+          };
+          window.cancelIdleCallback = function (id) { clearTimeout(id); };
+        }
+      })();
+    </script>
+
+    <script>
+      // Диагностика: если полная версия не стартовала — на экране появляется
+      // реальная причина (какая ошибка/какой файл не загрузился), а не догадки.
+      window.__asBootErrors = [];
+      window.addEventListener('error', function (e) {
+        var t = e.target;
+        if (t && (t.tagName === 'SCRIPT' || t.tagName === 'LINK')) {
+          window.__asBootErrors.push('не загрузился: ' + (t.src || t.href));
+        } else if (e.message) {
+          window.__asBootErrors.push('ошибка: ' + e.message);
+        }
+      }, true);
+      window.addEventListener('unhandledrejection', function (e) {
+        window.__asBootErrors.push('promise: ' + (e.reason && e.reason.message ? e.reason.message : String(e.reason)));
+      });
+    </script>
+
+    <script>
       // Подсказка показывается только если полная версия не поднялась.
       (function () {
         var timer = setTimeout(function () {
@@ -150,10 +225,12 @@
           var text = document.getElementById('boot-hint-text');
           if (!hint) return;
           var esm = 'noModule' in document.createElement('script');
-          if (text && !esm) {
+          var list = (window.__asBootErrors || []).slice(0, 2).join(' · ');
+          if (text) {
             text.innerHTML =
-              'Браузер слишком старый для полной версии. ' +
-              '<a href="./simple.html" style="color:#f59e0b;font-weight:700">Открыть облегчённую</a>';
+              (esm ? 'Интерфейс не загрузился' : 'Браузер слишком старый') +
+              (list ? '<br><span style="color:#fff;opacity:.55;font-size:11px">' + list + '</span>' : '') +
+              ' <a href="./simple.html" style="color:#f59e0b;font-weight:700;text-decoration:none">Облегчённая версия</a>';
           }
           hint.hidden = false;
         }, 7000);
