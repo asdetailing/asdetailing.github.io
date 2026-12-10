@@ -17,7 +17,7 @@ import NumberTicker from '../ui/NumberTicker';
 import Reveal from '../ui/Reveal';
 import SectionHeading from '../ui/SectionHeading';
 import ShimmerButton from '../ui/ShimmerButton';
-import { buildWhatsAppMessage, useCalculator } from '../../hooks/useCalculator';
+import { buildWhatsAppMessage, useCalculatorContext } from '../../hooks/useCalculator';
 import { CAR_CLASSES, CONTACTS, ONLINE_DISCOUNT, SERVICES, type Service } from '../../data/services';
 import { formatNumber, roundTo500, telHref } from '../../lib/format';
 
@@ -39,7 +39,7 @@ export default function Calculator() {
     onlineBooking,
     setOnlineBooking,
     result,
-  } = useCalculator();
+  } = useCalculatorContext();
 
   const whatsappHref = `https://wa.me/${CONTACTS.whatsapp}?text=${encodeURIComponent(
     buildWhatsAppMessage(result),
@@ -214,7 +214,10 @@ export default function Calculator() {
           {/* Правая колонка — итог */}
           <Reveal delay={0.12}>
             <BorderBeam className="h-full rounded-3xl" duration={7} alwaysOn>
-              <div className="glass sticky top-24 flex h-full flex-col p-5 sm:p-7">
+              <div
+                id="estimate-summary"
+                className="glass sticky top-24 flex h-full flex-col p-5 outline-none sm:p-7"
+              >
                 <p className="eyebrow">
                   <span className="h-px w-6 bg-amber/70" />
                   Итог

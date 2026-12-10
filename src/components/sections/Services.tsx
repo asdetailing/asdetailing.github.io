@@ -3,12 +3,14 @@ import {
   CarFront,
   Check,
   Clock3,
+  Plus,
   Shield,
   Sparkles,
   Wand2,
   Layers,
   type LucideIcon,
 } from 'lucide-react';
+import { scrollToEstimate, useCalculatorContext } from '../../hooks/useCalculator';
 import BorderBeam from '../ui/BorderBeam';
 import CoverflowCarousel from '../ui/CoverflowCarousel';
 import Reveal from '../ui/Reveal';
@@ -16,6 +18,41 @@ import SectionHeading from '../ui/SectionHeading';
 import Spotlight from '../ui/Spotlight';
 import { SERVICES, type Service } from '../../data/services';
 import { formatNumber } from '../../lib/format';
+
+/** Компактная кнопка «Добавить в цену» для сетки услуг и карусели */
+function AddToEstimateButton({
+  serviceId,
+  title,
+  className = '',
+}: {
+  serviceId: Service['id'];
+  title: string;
+  className?: string;
+}) {
+  const { addService, isSelected } = useCalculatorContext();
+  const inEstimate = isSelected(serviceId);
+
+  const handleAdd = () => {
+    addService(serviceId);
+    scrollToEstimate();
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleAdd}
+      aria-label={`Добавить в цену: ${title}`}
+      className={`btn-base mt-3 w-full px-4 py-2.5 text-[11.5px] uppercase tracking-[0.12em] ${
+        inEstimate
+          ? 'border border-amber/45 bg-amber/10 text-amber'
+          : 'border border-white/12 bg-white/[0.04] text-white/75 hover:border-amber/50 hover:text-amber'
+      } ${className}`}
+    >
+      {inEstimate ? <Check size={14} strokeWidth={3} /> : <Plus size={14} strokeWidth={3} />}
+      {inEstimate ? 'В цене · перейти' : 'Добавить в цену'}
+    </button>
+  );
+}
 
 const ICONS: Record<Service['icon'], LucideIcon> = {
   Shield,
@@ -27,10 +64,17 @@ const ICONS: Record<Service['icon'], LucideIcon> = {
 
 function ServiceCard({ service, isActive }: { service: Service; isActive: boolean }) {
   const Icon = ICONS[service.icon];
+  const { addService, isSelected } = useCalculatorContext();
+  const inEstimate = isSelected(service.id);
+
+  const handleAdd = () => {
+    addService(service.id);
+    scrollToEstimate();
+  };
 
   return (
     <article
-      className={`glass relative flex h-[420px] flex-col overflow-hidden p-6 transition-colors duration-500 sm:h-[440px] sm:p-7 ${
+      className={`glass relative flex h-[452px] flex-col overflow-hidden p-6 transition-colors duration-500 sm:h-[468px] sm:p-7 ${
         isActive ? 'border-white/20' : ''
       }`}
     >
@@ -81,6 +125,21 @@ function ServiceCard({ service, isActive }: { service: Service; isActive: boolea
           <Layers size={11} className="text-amber/60" />
           {service.materials.join(' · ')}
         </p>
+
+        {/* Добавление в смету: услуга уходит в калькулятор ниже + скролл к нему */}
+        <button
+          type="button"
+          onClick={handleAdd}
+          aria-label={`Добавить в цену: ${service.title}`}
+          className={`btn-base mt-4 w-full px-4 py-2.5 text-[11.5px] uppercase tracking-[0.12em] transition-all ${
+            inEstimate
+              ? 'border border-amber/45 bg-amber/10 text-amber'
+              : 'bg-amber text-ink hover:bg-amber-glow'
+          }`}
+        >
+          {inEstimate ? <Check size={14} strokeWidth={3} /> : <Plus size={14} strokeWidth={3} />}
+          {inEstimate ? 'В цене · перейти' : 'Добавить в цену'}
+        </button>
       </div>
     </article>
   );
@@ -150,6 +209,8 @@ export default function Services() {
                         </p>
                         <p className="text-[11px] text-white/35">{service.duration}</p>
                       </div>
+
+                      <AddToEstimateButton serviceId={service.id} title={service.title} />
                     </article>
                   </BorderBeam>
                 </Spotlight>

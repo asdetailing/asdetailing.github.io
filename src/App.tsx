@@ -6,6 +6,7 @@ import Calculator from './components/sections/Calculator';
 import Trust from './components/sections/Trust';
 import Contacts from './components/sections/Contacts';
 import Footer, { MobileCallBar } from './components/sections/Footer';
+import { CalculatorProvider } from './hooks/useCalculator';
 
 /**
  * 3D-блок грузим лениво: three.js тяжёлый, и первый экран не должен
@@ -24,7 +25,8 @@ function StageSkeleton() {
 
 export default function App() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden">
+    <CalculatorProvider>
+      <div className="relative min-h-screen overflow-x-hidden">
       <a
         href="#calculator"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-amber focus:px-4 focus:py-2 focus:text-[13px] focus:font-semibold focus:text-ink"
@@ -46,8 +48,9 @@ export default function App() {
         <Contacts />
       </main>
 
-      <Footer />
-      <MobileCallBar />
-    </div>
+        <Footer />
+        <MobileCallBar />
+      </div>
+    </CalculatorProvider>
   );
 }
