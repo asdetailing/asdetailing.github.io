@@ -9,6 +9,10 @@ if (!container) {
   throw new Error('Root element #root not found');
 }
 
+// Статичный шаблон из index.html больше не нужен — убираем после старта
+const staticShell = document.getElementById('static-shell');
+if (staticShell) staticShell.remove();
+
 try {
   createRoot(container).render(
     <StrictMode>

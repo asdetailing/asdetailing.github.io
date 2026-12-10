@@ -23,6 +23,66 @@
     <div id="root"></div>
 
     <!--
+      СТАТИЧНАЯ ВЕРСИЯ (SEO + страховка).
+      Видна сразу, без JavaScript: если React по какой-то причине не запустится
+      (старый Safari, вебвью без WebGL, строгий блокировщик) — сайт всё равно
+      читается, а кнопки звонка и WhatsApp работают.
+      При успешном старте React полностью заменяет этот блок своим интерфейсом.
+    -->
+    <div id="static-shell" class="shell">
+      <header class="shell-head">
+        <span class="shell-logo">AS</span>
+        <span>
+          <b>AS Detailing</b>
+          <small>КИЕВСКАЯ · МОСКВА</small>
+        </span>
+      </header>
+
+      <main class="shell-main">
+        <p class="shell-eyebrow">Детейлинг-центр · Москва</p>
+        <h1>Защита кузова, которую видно только в отражении</h1>
+        <p class="shell-lead">
+          Полиуретан Llumar, SunTek и Krytex, полировка с керамикой, детейлинг-химчистка
+          и антихром. Работаем в закрытом боксе на Киевской — с гарантией до 5 лет
+          и скидкой 10% при онлайн-записи.
+        </p>
+
+        <div class="shell-actions">
+          <a class="shell-btn shell-btn-primary" href="tel:+79853688532">Позвонить</a>
+          <a class="shell-btn" href="https://wa.me/79853688532">WhatsApp</a>
+        </div>
+
+        <ul class="shell-list">
+          <li><b>Оклейка зон риска полиуретаном</b> — от 45 000 ₽</li>
+          <li><b>Полная оклейка кузова</b> — от 220 000 ₽</li>
+          <li><b>Полировка + 2 слоя керамики</b> — от 55 000 ₽</li>
+          <li><b>Детейлинг-химчистка салона</b> — от 18 000 ₽</li>
+          <li><b>Антихром</b> — от 25 000 ₽</li>
+        </ul>
+
+        <p class="shell-meta">
+          Москва, ул. Киевская, 14 стр. 7 · ежедневно 10:00–21:00<br />
+          <a href="tel:+79853688532">+7 985 368-85-32</a>
+        </p>
+      </main>
+    </div>
+
+            <ul class="shell-list">
+          <li><b>Оклейка зон риска полиуретаном</b> — от 45 000 ₽</li>
+          <li><b>Полная оклейка кузова</b> — от 220 000 ₽</li>
+          <li><b>Полировка + 2 слоя керамики</b> — от 55 000 ₽</li>
+          <li><b>Детейлинг-химчистка салона</b> — от 18 000 ₽</li>
+          <li><b>Антихром</b> — от 25 000 ₽</li>
+        </ul>
+
+        <p class="shell-meta">
+          Москва, ул. Киевская, 14 стр. 7 · ежедневно 10:00–21:00<br />
+          <a href="tel:+79853688532">+7 985 368-85-32</a>
+        </p>
+      </main>
+    </div>
+
+    <!--
       Статичный фолбэк: если JS не загрузился или упал (старый Safari,
       строгие блокировщики, вебвью без WebGL) — пользователь увидит
       контакты, а не пустой чёрный экран. React заменит этот блок.
@@ -40,8 +100,7 @@
     </noscript>
 
     <style>
-      .boot-error,
-      .nojs {
+      .boot-error {
         position: fixed;
         inset: 0;
         z-index: 999;
@@ -56,21 +115,127 @@
       .boot-error[hidden] {
         display: none;
       }
-      .boot-error h2,
-      .nojs h1 {
+      .boot-error h2 {
         margin: 0 0 10px;
         font-size: 20px;
         letter-spacing: -0.02em;
       }
-      .boot-error p,
-      .nojs p {
+      .boot-error p {
         margin: 0 0 12px;
         color: rgba(255, 255, 255, 0.6);
         font-size: 14px;
         line-height: 1.6;
       }
-      .boot-error a,
-      .nojs a {
+      .shell {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 22px 20px 40px;
+        text-align: left;
+      }
+      .shell-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 34px;
+      }
+      .shell-logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        border: 1px solid rgba(245, 158, 11, 0.45);
+        background: rgba(245, 158, 11, 0.1);
+        color: #f59e0b;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .shell-head b {
+        display: block;
+        font-size: 15px;
+        letter-spacing: -0.02em;
+      }
+      .shell-head small {
+        display: block;
+        margin-top: 3px;
+        font-size: 10px;
+        letter-spacing: 0.22em;
+        color: rgba(255, 255, 255, 0.35);
+      }
+      .shell-eyebrow {
+        margin: 0 0 14px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.45);
+      }
+      .shell h1 {
+        margin: 0;
+        font-size: clamp(30px, 9vw, 46px);
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+        color: #fff;
+      }
+      .shell-lead {
+        margin: 18px 0 0;
+        font-size: 15px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.55);
+      }
+      .shell-actions {
+        display: flex;
+        gap: 10px;
+        margin: 26px 0 8px;
+        flex-wrap: wrap;
+      }
+      .shell-btn {
+        flex: 1 1 160px;
+        text-align: center;
+        padding: 14px 20px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.05);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+      .shell-btn-primary {
+        background: #f59e0b;
+        border-color: #f59e0b;
+        color: #0a0b0d;
+      }
+      .shell-list {
+        margin: 28px 0 0;
+        padding: 0;
+        list-style: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .shell-list li {
+        padding: 13px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 13.5px;
+        color: rgba(255, 255, 255, 0.6);
+      }
+      .shell-list b {
+        color: #fff;
+        font-weight: 600;
+      }
+      .shell-meta {
+        margin: 24px 0 0;
+        font-size: 12.5px;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.4);
+      }
+      .shell-meta a {
+        color: #f59e0b;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .boot-error a {
         color: #f59e0b;
         font-weight: 600;
         text-decoration: none;
@@ -96,11 +261,9 @@
         var timer = setTimeout(showBootError, 6000);
 
         function showBootError() {
-          var root = document.getElementById('root');
-          var box = document.getElementById('boot-error');
-          if (!root || !box) return;
-          if (root.children.length > 0) return;
-          box.hidden = false;
+          // Статичный шаблон уже отрисован — дополнительных действий не нужно.
+          // Оставляем только запись в консоль для отладки.
+          if (window.console) console.warn('[AS Detailing] JS-интерфейс не запустился, показан статичный шаблон');
         }
 
         window.addEventListener('error', function (event) {
