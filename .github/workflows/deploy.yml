@@ -31,8 +31,8 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          # имя репозитория = базовый путь на GitHub Pages
-          VITE_BASE: /as-detailing/
+          # репозиторий asdetailing.github.io публикуется в корень домена
+          VITE_BASE: /
 
       - name: Add SPA fallback and disable Jekyll
         run: |

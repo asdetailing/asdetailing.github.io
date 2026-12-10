@@ -18,7 +18,7 @@
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173/as-detailing/
+npm run dev      # http://localhost:5173/
 npm run build    # сборка в dist/
 npm run preview  # локальный просмотр сборки
 ```
@@ -73,8 +73,9 @@ npm run preview  # локальный просмотр сборки
 
 ## Деплой на GitHub Pages
 
-`base` в `vite.config.ts` равен `/as-detailing/` — это имя репозитория, поэтому ассеты
-резолвятся как `https://asdetailing.github.io/as-detailing/assets/...` и ничего не ломается.
+`base` в `vite.config.ts` равен `/` — репозиторий называется `asdetailing.github.io`,
+поэтому сайт публикуется в корень домена, а ассеты резолвятся как
+`https://asdetailing.github.io/assets/...` и ничего не ломается.
 
 Два способа:
 

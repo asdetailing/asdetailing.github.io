@@ -2,16 +2,17 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 /**
- * GitHub Pages обслуживает проект по адресу
- *   https://asdetailing.github.io/as-detailing/
- * поэтому base должен совпадать с именем репозитория — иначе все
- * ассеты (/assets/*.js, /models/car.glb) отдадут 404.
+ * Сайт живёт в КОРНЕ пользовательского домена GitHub Pages:
+ *   https://asdetailing.github.io/
+ *
+ * Для этого репозиторий называется «asdetailing.github.io», а base = '/'.
+ * Иначе ассеты (/assets/*.js) и модель (/models/car.glb) отдадут 404.
  *
  * При необходимости base можно переопределить переменной окружения:
- *   VITE_BASE=/as-detailing/ npm run build
+ *   VITE_BASE=/subpath/ npm run build
  */
 export default defineConfig({
-  base: process.env.VITE_BASE ?? '/as-detailing/',
+  base: process.env.VITE_BASE ?? '/',
   plugins: [react()],
   // Разрешаем превью-домен песочницы (и любой внешний хост) —
   // иначе Vite отвечает 403 на Host, отличный от localhost.
