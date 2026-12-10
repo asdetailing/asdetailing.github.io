@@ -34,10 +34,10 @@ jobs:
           # репозиторий asdetailing.github.io публикуется в корень домена
           VITE_BASE: /
 
-      - name: Add SPA fallback and disable Jekyll
+      - name: Disable Jekyll (SPA-фолбэк dist/404.html уже в public/)
         run: |
-          cp dist/index.html dist/404.html
           touch dist/.nojekyll
+          test -f dist/404.html && echo "404.html на месте" || (echo "404.html отсутствует" && exit 1)
 
       - uses: actions/configure-pages@v5
 
