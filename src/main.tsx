@@ -9,10 +9,6 @@ if (!container) {
   throw new Error('Root element #root not found');
 }
 
-// Статичный шаблон из index.html больше не нужен — убираем после старта
-const staticShell = document.getElementById('static-shell');
-if (staticShell) staticShell.remove();
-
 try {
   createRoot(container).render(
     <StrictMode>
@@ -20,8 +16,7 @@ try {
     </StrictMode>,
   );
 } catch (error) {
-  // Например, браузер не поддерживает нужный синтаксис — не оставляем пустоту
-  const box = document.getElementById('boot-error');
-  if (box) box.hidden = false;
+  // Если React не запустился — статичный шаблон остаётся на экране,
+  // пользователь видит контент и контакты, а не чёрный экран.
   console.error('[AS Detailing] рендер не запустился:', error);
 }

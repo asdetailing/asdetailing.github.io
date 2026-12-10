@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import Navbar from './components/sections/Navbar';
 import Hero from './components/sections/Hero';
 import Services from './components/sections/Services';
@@ -24,6 +24,12 @@ function StageSkeleton() {
 }
 
 export default function App() {
+  // Шаблон из index.html скрываем только после того, как React реально
+  // смонтировался: если что-то упадёт, контент останется видимым.
+  useEffect(() => {
+    document.documentElement.classList.add('app-ready');
+  }, []);
+
   return (
     <CalculatorProvider>
       <div className="relative min-h-screen overflow-x-hidden">

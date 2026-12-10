@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AS Detailing — проверка браузера</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px 18px 40px;
+        background: #0a0b0d;
+        color: #fff;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+      }
+      p.sub {
+        margin: 0 0 20px;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      ul {
+        list-style: none;
+        margin: 0 0 22px;
+        padding: 0;
+      }
+      li {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      li span:first-child {
+        color: rgba(255, 255, 255, 0.55);
+      }
+      .ok {
+        color: #34d399;
+        font-weight: 600;
+        text-align: right;
+        word-break: break-word;
+      }
+      .bad {
+        color: #f87171;
+        font-weight: 600;
+        text-align: right;
+        word-break: break-word;
+      }
+      a.btn {
+        display: block;
+        text-align: center;
+        padding: 14px;
+        border-radius: 999px;
+        background: #f59e0b;
+        color: #0a0b0d;
+        font-weight: 700;
+        text-decoration: none;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-size: 12.5px;
+        margin-bottom: 10px;
+      }
+      a.link {
+        color: #f59e0b;
+      }
+      code {
+        background: rgba(255, 255, 255, 0.07);
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 12px;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Проверка браузера</h1>
+    <p class="sub">AS Detailing · что поддерживает ваше устройство</p>
+
+    <ul id="report">
+      <li><span>JavaScript</span><span id="r-js" class="bad">проверяю…</span></li>
+      <li><span>WebGL (3D)</span><span id="r-gl" class="bad">проверяю…</span></li>
+      <li><span>Сжатие gzip/br</span><span id="r-encoding" class="bad">—</span></li>
+      <li><span>Интернет до GitHub</span><span id="r-net" class="bad">проверяю…</span></li>
+      <li><span>Экран</span><span id="r-screen" class="bad">—</span></li>
+      <li><span>Браузер</span><span id="r-ua" class="bad">—</span></li>
+    </ul>
+
+    <a class="btn" href="/">Открыть основной сайт</a>
+    <a class="btn" style="background:#1b2130;color:#fff" href="/simple.html">Упрощённая версия без 3D</a>
+
+    <p class="sub">
+      Если здесь всё зелёное, а основной сайт чёрный — напишите нам:
+      <a class="link" href="tel:+79853688532">+7 985 368-85-32</a> ·
+      <a class="link" href="https://wa.me/79853688532">WhatsApp</a>
+    </p>
+
+    <script>
+      (function () {
+        var set = function (id, text, ok) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = text;
+          el.className = ok ? 'ok' : 'bad';
+        };
+
+        set('r-js', 'работает', true);
+        set('r-screen', window.innerWidth + '×' + window.innerHeight + ' @' + (window.devicePixelRatio || 1) + 'x', true);
+        set('r-ua', (navigator.userAgent || '').slice(0, 90), true);
+
+        // WebGL
+        var gl = null;
+        try {
+          var c = document.createElement('canvas');
+          gl = c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl');
+        } catch (e) {
+          gl = null;
+        }
+        set('r-gl', gl ? 'есть' : 'НЕТ — 3D будет показан картинкой', Boolean(gl));
+
+        // Сеть до GitHub (заодно проверяем, что сайт не из кэша)
+        var t0 = Date.now();
+        fetch('/favicon.svg?ping=' + t0, { cache: 'no-store' })
+          .then(function (r) {
+            set('r-net', 'ok · ' + r.status + ' · ' + (Date.now() - t0) + ' мс', r.ok);
+          })
+          .catch(function () {
+            set('r-net', 'нет связи (блокировщик/сеть)', false);
+          });
+
+        set('r-encoding', 'заголовок ответа смотрите в DevTools → Network', true);
+      })();
+    </script>
+  </body>
+</html>

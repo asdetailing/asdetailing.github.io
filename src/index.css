@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Статичный шаблон из index.html: скрывается только после старта React */
+#static-shell {
+  display: block;
+}
+.app-ready #static-shell {
+  display: none;
+}
+
 @layer base {
   :root {
     color-scheme: dark;
