@@ -158,16 +158,17 @@
       }
       .btn {
         text-align: center;
-        padding: 15px 16px;
+        padding: 15px 12px;
         border-radius: 999px;
         border: 1px solid rgba(255, 255, 255, 0.16);
         background: rgba(255, 255, 255, 0.05);
         color: #fff;
-        font-size: 12.5px;
+        font-size: 12px;
         font-weight: 700;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.05em;
         text-transform: uppercase;
         text-decoration: none;
+        white-space: nowrap;
       }
       .btn-primary {
         background: var(--amber);
@@ -401,6 +402,9 @@
         padding-top: 16px;
         border-top: 1px solid var(--line);
       }
+      [hidden] {
+        display: none !important;
+      }
       .total-line {
         display: flex;
         align-items: baseline;
@@ -594,7 +598,7 @@
             на Киевской — с гарантией до 5 лет и скидкой 10% при онлайн-записи.
           </p>
           <div class="actions">
-            <a class="btn btn-primary" href="#calc">Рассчитать стоимость</a>
+            <a class="btn btn-primary" href="#calc">Рассчитать цену</a>
             <a class="btn" href="https://wa.me/79853688532">WhatsApp</a>
           </div>
           <div class="stats">
