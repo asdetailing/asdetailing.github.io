@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 
 /**
  * GitHub Pages обслуживает проект по адресу
- *   https://horbidev.github.io/as-detailing/
+ *   https://asdetailing.github.io/as-detailing/
  * поэтому base должен совпадать с именем репозитория — иначе все
  * ассеты (/assets/*.js, /models/car.glb) отдадут 404.
  *

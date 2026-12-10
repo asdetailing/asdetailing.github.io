@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "description": "AS Detailing — детейлинг-центр на Киевской, Москва. Одностраничный сайт.",
-  "homepage": "https://horbidev.github.io/as-detailing",
+  "homepage": "https://asdetailing.github.io/as-detailing",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
