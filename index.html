@@ -41,6 +41,52 @@
       <main class="shell-main">
         <p class="shell-eyebrow">Детейлинг-центр · Москва</p>
         <h1>Защита кузова, которую видно только в отражении</h1>
+      <div class="shell-car">
+        <svg viewBox="0 0 520 220" aria-hidden="true">
+          <defs>
+            <linearGradient id="asBodyStatic" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1B1F26" />
+              <stop offset="100%" stop-color="#0B0D10" />
+            </linearGradient>
+            <radialGradient id="asFloorStatic" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <ellipse cx="260" cy="186" rx="210" ry="26" fill="url(#asFloorStatic)" />
+          <ellipse cx="260" cy="180" rx="176" ry="12" fill="none" stroke="#F59E0B" stroke-opacity="0.45" />
+
+          <path
+            d="M96 158 C88 158 84 150 86 140 L90 122 C93 110 102 102 116 98 L152 88 L196 62 C206 55 216 52 230 52 L306 52 C322 52 332 56 344 66 L372 90 L414 100 C430 104 438 112 440 124 L442 142 C443 152 438 158 428 158 L400 158 C396 132 376 116 352 116 C328 116 308 132 304 158 L212 158 C208 132 188 116 164 116 C140 116 120 132 116 158 Z"
+            fill="url(#asBodyStatic)"
+            stroke="#F59E0B"
+            stroke-opacity="0.55"
+            stroke-width="1.4"
+          />
+          <path
+            d="M210 92 L246 66 L302 66 L330 92 Z"
+            fill="#10151B"
+            stroke="#FFFFFF"
+            stroke-opacity="0.14"
+          />
+          <path d="M96 124 H440" stroke="#F59E0B" stroke-opacity="0.85" stroke-dasharray="2 6" />
+
+          <g>
+            <circle cx="164" cy="152" r="26" fill="#08090B" stroke="#F59E0B" stroke-opacity="0.5" />
+            <circle cx="164" cy="152" r="12" fill="#161A20" stroke="#F59E0B" stroke-opacity="0.7" />
+          </g>
+          <g>
+            <circle cx="352" cy="152" r="26" fill="#08090B" stroke="#F59E0B" stroke-opacity="0.5" />
+            <circle cx="352" cy="152" r="12" fill="#161A20" stroke="#F59E0B" stroke-opacity="0.7" />
+          </g>
+
+          <rect x="424" y="118" width="14" height="6" rx="3" fill="#F7F1E3" fill-opacity="0.8" />
+          <rect x="92" y="118" width="14" height="6" rx="3" fill="#F59E0B" />
+        </svg>
+        <p class="shell-car-note">Плёнка на зоны риска · бампер · капот · крылья · пороги</p>
+      </div>
+
         <p class="shell-lead">
           Полиуретан Llumar, SunTek и Krytex, полировка с керамикой, детейлинг-химчистка
           и антихром. Работаем в закрытом боксе на Киевской — с гарантией до 5 лет
@@ -64,23 +110,15 @@
           Москва, ул. Киевская, 14 стр. 7 · ежедневно 10:00–21:00<br />
           <a href="tel:+79853688532">+7 985 368-85-32</a>
         </p>
-      </main>
-    </div>
-
-            <ul class="shell-list">
-          <li><b>Оклейка зон риска полиуретаном</b> — от 45 000 ₽</li>
-          <li><b>Полная оклейка кузова</b> — от 220 000 ₽</li>
-          <li><b>Полировка + 2 слоя керамики</b> — от 55 000 ₽</li>
-          <li><b>Детейлинг-химчистка салона</b> — от 18 000 ₽</li>
-          <li><b>Антихром</b> — от 25 000 ₽</li>
-        </ul>
-
-        <p class="shell-meta">
-          Москва, ул. Киевская, 14 стр. 7 · ежедневно 10:00–21:00<br />
-          <a href="tel:+79853688532">+7 985 368-85-32</a>
+        <p class="shell-note">
+          Если интерфейс не загрузился и вы видите эту версию — обновите
+          страницу или откройте <a href="./simple.html">облегчённую версию</a>.
+          Расчёт стоимости, галерея и запись доступны в полной версии.
         </p>
       </main>
     </div>
+
+            
 
     <!--
       Статичный фолбэк: если JS не загрузился или упал (старый Safari,
@@ -88,18 +126,44 @@
       контакты, а не пустой чёрный экран. React заменит этот блок.
     -->
     <noscript>
-      <div class="nojs">
-        <h1>AS Detailing</h1>
-        <p>Детейлинг-центр в Москве · ул. Киевская, 14 стр. 7</p>
-        <p>Для полной версии сайта включите JavaScript.</p>
-        <p>
-          <a href="tel:+79853688532">+7 985 368-85-32</a><br />
-          <a href="https://wa.me/79853688532">Написать в WhatsApp</a>
-        </p>
-      </div>
+      <p style="max-width: 680px; margin: 0 auto; padding: 0 20px 40px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.42)">
+        Для полной версии сайта (калькулятор и запись) включите JavaScript —
+        либо <a href="./simple.html" style="color:#f59e0b;font-weight:600;text-decoration:none">откройте облегчённую версию</a>.
+      </p>
     </noscript>
 
+    <!-- Если React так и не стартовал (старый браузер, блокировщик, отключённый JS) —
+         через 7 секунд показываем подсказку вместо молчаливой статичной версии. -->
+    <div id="boot-hint" class="shell-hint" hidden>
+      <span id="boot-hint-text">Интерфейс не загрузился</span>
+      <button type="button" onclick="location.reload()">Обновить</button>
+    </div>
+
     <link rel="stylesheet" href="./shell.css" />
+
+    <script>
+      // Подсказка показывается только если полная версия не поднялась.
+      (function () {
+        var timer = setTimeout(function () {
+          if (document.documentElement.classList.contains('app-ready')) return;
+          var hint = document.getElementById('boot-hint');
+          var text = document.getElementById('boot-hint-text');
+          if (!hint) return;
+          var esm = 'noModule' in document.createElement('script');
+          if (text && !esm) {
+            text.innerHTML =
+              'Браузер слишком старый для полной версии. ' +
+              '<a href="./simple.html" style="color:#f59e0b;font-weight:700">Открыть облегчённую</a>';
+          }
+          hint.hidden = false;
+        }, 7000);
+        document.addEventListener('app-ready', function () {
+          clearTimeout(timer);
+          var hint = document.getElementById('boot-hint');
+          if (hint) hint.hidden = true;
+        });
+      })();
+    </script>
 
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -27,6 +27,7 @@ export default function App() {
   // смонтировался: если что-то упадёт, контент останется видимым.
   useEffect(() => {
     document.documentElement.classList.add('app-ready');
+    document.dispatchEvent(new Event('app-ready'));;
   }, []);
 
   return (
