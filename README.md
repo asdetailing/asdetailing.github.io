@@ -74,7 +74,7 @@ npm run preview  # локальный просмотр сборки
 ## Деплой на GitHub Pages
 
 `base` в `vite.config.ts` равен `/as-detailing/` — это имя репозитория, поэтому ассеты
-резолвятся как `https://horbidev.github.io/as-detailing/assets/...` и ничего не ломается.
+резолвятся как `https://asdetailing.github.io/as-detailing/assets/...` и ничего не ломается.
 
 Два способа:
 
