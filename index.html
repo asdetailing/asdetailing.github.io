@@ -21,6 +21,104 @@
   </head>
   <body>
     <div id="root"></div>
+
+    <!--
+      Статичный фолбэк: если JS не загрузился или упал (старый Safari,
+      строгие блокировщики, вебвью без WebGL) — пользователь увидит
+      контакты, а не пустой чёрный экран. React заменит этот блок.
+    -->
+    <noscript>
+      <div class="nojs">
+        <h1>AS Detailing</h1>
+        <p>Детейлинг-центр в Москве · ул. Киевская, 14 стр. 7</p>
+        <p>Для полной версии сайта включите JavaScript.</p>
+        <p>
+          <a href="tel:+79853688532">+7 985 368-85-32</a><br />
+          <a href="https://wa.me/79853688532">Написать в WhatsApp</a>
+        </p>
+      </div>
+    </noscript>
+
+    <style>
+      .boot-error,
+      .nojs {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: #0a0b0d;
+        color: #fff;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        text-align: center;
+      }
+      .boot-error[hidden] {
+        display: none;
+      }
+      .boot-error h2,
+      .nojs h1 {
+        margin: 0 0 10px;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+      }
+      .boot-error p,
+      .nojs p {
+        margin: 0 0 12px;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .boot-error a,
+      .nojs a {
+        color: #f59e0b;
+        font-weight: 600;
+        text-decoration: none;
+      }
+    </style>
+
+    <div class="boot-error" id="boot-error" hidden>
+      <div>
+        <h2>AS Detailing</h2>
+        <p>Сайт не смог загрузиться в этом браузере.<br />Позвоните или напишите — мы всё расскажем и запишем.</p>
+        <p>
+          <a href="tel:+79853688532">+7 985 368-85-32</a><br />
+          <a href="https://wa.me/79853688532">WhatsApp</a>
+        </p>
+        <p>Москва, ул. Киевская, 14 стр. 7 · ежедневно 10:00–21:00</p>
+      </div>
+    </div>
+
+    <script>
+      // Страховка от «чёрного экрана»: если приложение не смонтировалось
+      // за 6 секунд или упало — показываем контакты вместо пустоты.
+      (function () {
+        var timer = setTimeout(showBootError, 6000);
+
+        function showBootError() {
+          var root = document.getElementById('root');
+          var box = document.getElementById('boot-error');
+          if (!root || !box) return;
+          if (root.children.length > 0) return;
+          box.hidden = false;
+        }
+
+        window.addEventListener('error', function (event) {
+          if (event && event.target && event.target.tagName === 'SCRIPT') {
+            showBootError();
+          }
+        }, true);
+
+        window.addEventListener('load', function () {
+          setTimeout(function () {
+            var root = document.getElementById('root');
+            if (root && root.children.length > 0) clearTimeout(timer);
+            else showBootError();
+          }, 1200);
+        });
+      })();
+    </script>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

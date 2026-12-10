@@ -9,8 +9,15 @@ if (!container) {
   throw new Error('Root element #root not found');
 }
 
-createRoot(container).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+try {
+  createRoot(container).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+} catch (error) {
+  // Например, браузер не поддерживает нужный синтаксис — не оставляем пустоту
+  const box = document.getElementById('boot-error');
+  if (box) box.hidden = false;
+  console.error('[AS Detailing] рендер не запустился:', error);
+}

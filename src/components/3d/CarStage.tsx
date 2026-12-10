@@ -11,6 +11,7 @@ import {
 } from '@react-three/drei';
 import { motion } from 'framer-motion';
 import CarPlaceholder from './CarPlaceholder';
+import { MobileStageFallback } from '../sections/HeroStageFallback';
 import CarModel, { CAR_MODEL_URL, ModelErrorBoundary } from './CarModel';
 
 /**
@@ -166,11 +167,39 @@ function StudioRig() {
   );
 }
 
+/**
+ * Проверяем WebGL до монтирования Canvas.
+ * В некоторых in-app браузерах (iOS, встроенные вебвью Telegram/Instagram)
+ * контекст недоступен — тогда молча показываем SVG-силуэт вместо падения.
+ */
+export function isWebGLAvailable(): boolean {
+  try {
+    const canvas = document.createElement('canvas');
+    const gl =
+      canvas.getContext('webgl2') ||
+      canvas.getContext('webgl') ||
+      canvas.getContext('experimental-webgl');
+    return Boolean(gl);
+  } catch {
+    return false;
+  }
+}
+
 export default function CarStage() {
   const modelState = useModelAvailability(CAR_MODEL_URL);
   const wrapper = useRef<HTMLDivElement>(null);
   // Сцена рендерится только когда видна: экономим GPU и батарею на мобильных
   const visible = useInView(wrapper, { margin: '180px 0px 180px 0px' });
+  // Без WebGL Canvas не создаём вовсе
+  const webgl = useRef(isWebGLAvailable()).current;
+
+  if (!webgl) {
+    return (
+      <div className="glass relative overflow-hidden rounded-3xl">
+        <MobileStageFallback />
+      </div>
+    );
+  }
 
   const placeholder = <CarPlaceholder />;
 

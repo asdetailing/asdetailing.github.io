@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Hand, Maximize2, MousePointerClick, Rotate3d } from 'lucide-react';
 import CarStage from '../3d/CarStage';
+import SafeRender from '../ui/SafeRender';
+import { MobileStageFallback } from './HeroStageFallback';
 import Reveal from '../ui/Reveal';
 import SectionHeading from '../ui/SectionHeading';
 import BorderBeam from '../ui/BorderBeam';
@@ -58,7 +60,9 @@ export default function Garage() {
                     : 'glass relative overflow-hidden rounded-[1.75rem]'
                 }
               >
-                <CarStage />
+                <SafeRender name="garage-3d" fallback={<MobileStageFallback />}>
+                  <CarStage />
+                </SafeRender>
                 <button
                   type="button"
                   onClick={() => setFullscreen((v) => !v)}

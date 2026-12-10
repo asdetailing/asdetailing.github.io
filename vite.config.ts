@@ -27,6 +27,9 @@ export default defineConfig({
     allowedHosts: true,
   },
   build: {
+    // Safari 15+ / iOS 15+: без этого современный синтаксис (ES2022)
+    // роняет страницу в чёрный экран на старых iPhone/iPad.
+    target: ['es2020', 'safari15', 'chrome90', 'firefox90', 'edge90'],
     outDir: 'dist',
     assetsDir: 'assets',
     sourcemap: false,

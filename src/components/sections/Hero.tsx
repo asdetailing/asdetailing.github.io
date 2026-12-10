@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, MapPin, ShieldCheck, Sparkles, Star } from 'lucide-react';
 import { lazy, Suspense } from 'react';
+import SafeRender from '../ui/SafeRender';
 import { MobileStageFallback, StageFallback } from './HeroStageFallback';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import ShimmerButton from '../ui/ShimmerButton';
@@ -128,9 +129,11 @@ export default function Hero() {
           <Spotlight className="rounded-[2rem]" size={560} color="rgba(245,158,11,0.14)">
             <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-white/[0.05] to-transparent">
               {wideScreen ? (
-                <Suspense fallback={<StageFallback />}>
-                  <CarStage />
-                </Suspense>
+                <SafeRender name="hero-3d" fallback={<MobileStageFallback />}>
+                  <Suspense fallback={<StageFallback />}>
+                    <CarStage />
+                  </Suspense>
+                </SafeRender>
               ) : (
                 <MobileStageFallback />
               )}
