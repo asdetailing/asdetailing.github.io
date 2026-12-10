@@ -7,21 +7,21 @@
     <title>AS Detailing — детейлинг-центр на Киевской, Москва</title>
     <meta
       name="description"
-      content="AS Detailing — детейлинг-центр в Москве, ул. Киевская, 14 стр. 7. Оклейка полиуретаном, керамика, полировка, химчистка салона, антихром. Гарантия на плёнку до 5 лет. Онлайн-расчёт стоимости и скидка 10%."
+      content="AS Detailing — детейлинг-центр в Москве, ул. Киевская, 14 стр. 7. Оклейка антигравийной и виниловой плёнкой, полировка и керамика, химчистка салона, мойка кузова, антихром, удаление вмятин без покраски, тонировка, шумоизоляция. 5.0 на Яндекс Картах. Онлайн-расчёт стоимости и скидка 10%."
     />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="AS Detailing — детейлинг-центр на Киевской" />
     <meta
       property="og:description"
-      content="Оклейка полиуретаном, керамика, полировка, химчистка салона, антихром. Москва, ул. Киевская, 14 стр. 7."
+      content="Оклейка PPF и винилом, полировка и керамика, химчистка салона, антихром, вмятины без покраски, тонировка, шумоизоляция. Москва, ул. Киевская, 14 стр. 7."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="canonical" href="https://asdetailing.github.io/" />
     <style>
       /* ------------------------------------------------------------------
-         AS Detailing — лёгкая версия сайта.
-         Ноль зависимостей: только HTML + один CSS + пара строк JS.
+         AS Detailing — основной сайт.
+         Ноль внешних зависимостей: HTML + один CSS + немного JS.
          Работает в любом браузере, в вебвью и без WebGL.
          ------------------------------------------------------------------ */
       :root {
@@ -48,6 +48,7 @@
         font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         -webkit-font-smoothing: antialiased;
         line-height: 1.5;
+        padding-bottom: 74px;
       }
       .wrap {
         max-width: 1080px;
@@ -56,6 +57,13 @@
       }
       a {
         color: var(--amber);
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      [hidden] {
+        display: none !important;
       }
 
       /* header */
@@ -120,8 +128,8 @@
       /* hero */
       .hero {
         display: grid;
-        gap: 20px;
-        padding: 26px 0 30px;
+        gap: 18px;
+        padding: 24px 0 28px;
       }
       .eyebrow {
         margin: 0 0 14px;
@@ -133,8 +141,8 @@
       }
       h1 {
         margin: 0;
-        font-size: clamp(30px, 8.4vw, 58px);
-        line-height: 1.02;
+        font-size: clamp(29px, 8.2vw, 56px);
+        line-height: 1.03;
         letter-spacing: -0.035em;
         text-wrap: balance;
       }
@@ -143,9 +151,9 @@
         color: var(--amber);
       }
       .lead {
-        margin: 18px 0 0;
-        max-width: 46ch;
-        font-size: 15px;
+        margin: 16px 0 0;
+        max-width: 48ch;
+        font-size: 14.5px;
         line-height: 1.6;
         color: var(--muted);
       }
@@ -153,7 +161,7 @@
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 10px;
-        margin-top: 24px;
+        margin-top: 22px;
         max-width: 460px;
       }
       .btn {
@@ -169,6 +177,8 @@
         text-transform: uppercase;
         text-decoration: none;
         white-space: nowrap;
+        cursor: pointer;
+        font-family: inherit;
       }
       .btn-primary {
         background: var(--amber);
@@ -205,14 +215,12 @@
           linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 44px 100%,
           linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0));
         overflow: hidden;
+        margin-bottom: 6px;
       }
       .stage svg {
         display: block;
         width: 100%;
-        padding: 26px 22px 10px;
-      }
-      .stage {
-        margin-bottom: 6px;
+        padding: 24px 22px 8px;
       }
       .stage-note {
         margin: 0;
@@ -221,9 +229,10 @@
         background: rgba(255, 255, 255, 0.02);
         text-align: center;
         font-size: 10px;
-        letter-spacing: 0.16em;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
         color: rgba(255, 255, 255, 0.35);
+        line-height: 1.6;
       }
       .stage-note b {
         color: rgba(245, 158, 11, 0.85);
@@ -232,91 +241,278 @@
 
       /* секции */
       section {
-        padding: 34px 0;
+        padding: 32px 0;
         border-top: 1px solid var(--line);
       }
       h2 {
         margin: 0;
-        font-size: clamp(22px, 5.4vw, 32px);
+        font-size: clamp(22px, 5.2vw, 32px);
         line-height: 1.1;
         letter-spacing: -0.03em;
       }
       .sub {
         margin: 10px 0 0;
-        max-width: 52ch;
+        max-width: 56ch;
         font-size: 13.5px;
         line-height: 1.6;
         color: var(--muted);
       }
 
-      /* услуги */
+      /* навигация по разделам */
+      nav.jump {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 12px 0 2px;
+        scrollbar-width: none;
+      }
+      nav.jump::-webkit-scrollbar {
+        display: none;
+      }
+      nav.jump a {
+        flex: none;
+        padding: 8px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.03);
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      nav.jump a:hover {
+        border-color: rgba(245, 158, 11, 0.4);
+        color: var(--amber);
+      }
+
+      /* почему выбирают */
+      .why {
+        display: grid;
+        gap: 12px;
+        margin-top: 22px;
+      }
+      .why-card {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.025);
+      }
+      .why-card .ph {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        background: #101317;
+      }
+      .why-card .ph img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(0.92) contrast(1.02);
+      }
+      .why-card .ph::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(10, 11, 13, 0.05), rgba(10, 11, 13, 0.65));
+      }
+      .why-card .txt {
+        position: relative;
+        padding: 14px 16px 16px;
+        margin-top: -26px;
+      }
+      .why-card .txt b {
+        display: block;
+        font-size: 15px;
+        letter-spacing: -0.01em;
+      }
+      .why-card .txt p {
+        margin: 6px 0 0;
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .why-card .src {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 8px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+        background: rgba(245, 158, 11, 0.1);
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--amber);
+      }
+
+      /* услуги: карточки */
       ul.services {
         list-style: none;
         margin: 22px 0 0;
         padding: 0;
         display: grid;
+        gap: 12px;
+      }
+      ul.services > li {
+        display: flex;
+        flex-direction: column;
         gap: 10px;
-      }
-      ul.services li {
-        display: grid;
-        gap: 6px;
-        padding: 15px 16px;
+        padding: 16px;
         border: 1px solid var(--line);
-        border-radius: 16px;
-        background: rgba(255, 255, 255, 0.025);
+        border-radius: 18px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
       }
-      ul.services b {
-        font-size: 14.5px;
+      ul.services .head {
+        display: flex;
+        gap: 11px;
+        align-items: flex-start;
+      }
+      ul.services .ico {
+        flex: none;
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        border: 1px solid rgba(245, 158, 11, 0.28);
+        background: rgba(245, 158, 11, 0.1);
+        display: grid;
+        place-items: center;
+        color: var(--amber);
+      }
+      ul.services .ico svg {
+        width: 18px;
+        height: 18px;
+      }
+      ul.services .head b {
+        font-size: 15px;
         font-weight: 600;
+        letter-spacing: -0.01em;
       }
-      ul.services .row {
+      ul.services .term {
+        display: block;
+        margin-top: 3px;
+        font-size: 11.5px;
+        color: rgba(255, 255, 255, 0.35);
+      }
+      ul.services .feats {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 5px;
+      }
+      ul.services .feats li {
+        position: relative;
+        padding-left: 17px;
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      ul.services .feats li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 6px;
+        width: 9px;
+        height: 5px;
+        border-left: 1.5px solid rgba(245, 158, 11, 0.8);
+        border-bottom: 1.5px solid rgba(245, 158, 11, 0.8);
+        transform: rotate(-45deg);
+      }
+      ul.services .foot {
         display: flex;
         align-items: baseline;
         justify-content: space-between;
         gap: 12px;
+        margin-top: auto;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
       }
       ul.services .price {
-        font-size: 14px;
+        font-size: 16px;
         font-variant-numeric: tabular-nums;
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
         color: var(--amber);
         white-space: nowrap;
       }
-      ul.services .term {
-        font-size: 11.5px;
+      ul.services .price small {
+        font-size: 10.5px;
+        font-family: inherit;
         color: rgba(255, 255, 255, 0.35);
       }
-      ul.services button {
-        justify-self: start;
-        margin-top: 4px;
+      ul.services button.add {
         padding: 9px 14px;
         border-radius: 999px;
         border: 1px solid rgba(245, 158, 11, 0.35);
         background: rgba(245, 158, 11, 0.1);
         color: var(--amber);
         font: inherit;
-        font-size: 12px;
+        font-size: 11.5px;
         font-weight: 700;
         cursor: pointer;
+        white-space: nowrap;
       }
 
       /* калькулятор */
       .calc {
-        margin-top: 22px;
-        padding: 18px;
+        margin-top: 20px;
+        padding: 16px;
         border: 1px solid var(--line);
-        border-radius: 20px;
+        border-radius: 22px;
         background: rgba(255, 255, 255, 0.03);
       }
       .calc h3 {
-        margin: 0 0 4px;
-        font-size: 15px;
+        margin: 0 0 3px;
+        font-size: 14px;
         letter-spacing: -0.01em;
       }
       .calc .hint {
-        margin: 0 0 14px;
-        font-size: 12px;
+        margin: 0 0 12px;
+        font-size: 11.5px;
         color: rgba(255, 255, 255, 0.35);
+      }
+      .tabs {
+        display: flex;
+        gap: 7px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        margin: 0 -16px 14px;
+        padding-left: 16px;
+        padding-right: 16px;
+        scrollbar-width: none;
+      }
+      .tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .tab {
+        flex: none;
+        padding: 9px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.03);
+        color: rgba(255, 255, 255, 0.65);
+        font: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .tab.on {
+        border-color: rgba(245, 158, 11, 0.5);
+        background: rgba(245, 158, 11, 0.12);
+        color: var(--amber);
+      }
+      .tab .n {
+        margin-left: 6px;
+        font-size: 10.5px;
+        padding: 1px 5px;
+        border-radius: 999px;
+        background: rgba(245, 158, 11, 0.9);
+        color: #0a0b0d;
+        font-weight: 800;
       }
       .classes {
         display: grid;
@@ -325,7 +521,7 @@
       }
       .classes label {
         display: block;
-        padding: 12px 12px;
+        padding: 11px 12px;
         border: 1px solid var(--line);
         border-radius: 14px;
         background: rgba(255, 255, 255, 0.02);
@@ -348,7 +544,6 @@
         background: rgba(245, 158, 11, 0.08);
       }
       .pick {
-        margin-top: 16px;
         display: grid;
         gap: 8px;
       }
@@ -373,12 +568,24 @@
         accent-color: var(--amber);
         flex: none;
       }
+      .pick .t {
+        min-width: 0;
+      }
+      .pick .t small {
+        display: block;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.35);
+      }
       .pick .p {
         margin-left: auto;
         font-variant-numeric: tabular-nums;
-        font-size: 13px;
+        font-size: 12.5px;
         color: rgba(255, 255, 255, 0.75);
         white-space: nowrap;
+      }
+      .pick .p.q {
+        color: rgba(255, 255, 255, 0.35);
+        font-size: 11.5px;
       }
       .online {
         margin-top: 12px;
@@ -396,14 +603,12 @@
         width: 18px;
         height: 18px;
         accent-color: var(--amber);
+        flex: none;
       }
       .total {
         margin-top: 16px;
         padding-top: 16px;
         border-top: 1px solid var(--line);
-      }
-      [hidden] {
-        display: none !important;
       }
       .total-line {
         display: flex;
@@ -450,10 +655,47 @@
         color: rgba(255, 255, 255, 0.3);
       }
 
+      /* отзывы */
+      .reviews {
+        display: grid;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .review {
+        padding: 15px 16px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.025);
+      }
+      .review .who {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      .review .who span {
+        font-weight: 400;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.35);
+      }
+      .review p {
+        margin: 8px 0 0;
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.55);
+      }
+      .review-src {
+        margin: 14px 0 0;
+        font-size: 11.5px;
+        color: rgba(255, 255, 255, 0.3);
+      }
+
       /* доверие */
       .facts {
         list-style: none;
-        margin: 22px 0 0;
+        margin: 20px 0 0;
         padding: 0;
         display: grid;
         gap: 10px;
@@ -463,7 +705,7 @@
         border: 1px solid var(--line);
         border-radius: 14px;
         background: rgba(255, 255, 255, 0.025);
-        font-size: 13.5px;
+        font-size: 13px;
         color: rgba(255, 255, 255, 0.7);
       }
       .facts b {
@@ -472,7 +714,7 @@
 
       /* контакты */
       .contacts {
-        margin-top: 20px;
+        margin-top: 18px;
         padding: 20px;
         border-radius: 20px;
         border: 1px solid rgba(245, 158, 11, 0.25);
@@ -491,7 +733,7 @@
       }
 
       footer {
-        margin-top: 34px;
+        margin-top: 30px;
         padding-top: 20px;
         border-top: 1px solid var(--line);
         font-size: 11.5px;
@@ -531,11 +773,8 @@
         border-color: var(--amber);
         color: #0a0b0d;
       }
-      body {
-        padding-bottom: 74px;
-      }
 
-      @media (min-width: 780px) {
+      @media (min-width: 720px) {
         .wrap {
           padding: 26px 28px 72px;
         }
@@ -545,11 +784,14 @@
         .hero {
           grid-template-columns: 1.05fr 0.95fr;
           align-items: center;
-          gap: 40px;
-          padding: 52px 0 48px;
+          gap: 36px;
+          padding: 46px 0 42px;
         }
         .stage svg {
           padding: 34px 26px 14px;
+        }
+        .why {
+          grid-template-columns: 1fr 1fr;
         }
         ul.services {
           grid-template-columns: 1fr 1fr;
@@ -560,6 +802,13 @@
         .calc {
           padding: 24px;
         }
+        .tabs {
+          margin: 0 0 16px;
+          padding: 0;
+        }
+        .reviews {
+          grid-template-columns: repeat(3, 1fr);
+        }
         .facts {
           grid-template-columns: 1fr 1fr;
         }
@@ -568,6 +817,11 @@
         }
         body {
           padding-bottom: 0;
+        }
+      }
+      @media (min-width: 980px) {
+        .why {
+          grid-template-columns: repeat(3, 1fr);
         }
       }
     </style>
@@ -588,14 +842,24 @@
         </a>
       </header>
 
+      <nav class="jump" aria-label="Разделы страницы">
+        <a href="#why">Почему мы</a>
+        <a href="#services">Услуги</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#trust">Гарантии</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
       <div class="hero">
         <div>
           <p class="eyebrow">Детейлинг-центр · Москва</p>
           <h1>Защита кузова, которую видно <em>только в отражении</em></h1>
           <p class="lead">
-            Полиуретан Llumar, SunTek и Krytex, полировка с керамикой,
-            детейлинг-химчистка и антихром. Работаем в закрытом боксе
-            на Киевской — с гарантией до 5 лет и скидкой 10% при онлайн-записи.
+            Оклейка антигравийной и виниловой плёнкой, полировка и керамика,
+            химчистка салона и мойка кузова, удаление вмятин без покраски,
+            тонировка, шумоизоляция. Закрытый бокс на Киевской — гарантия до 5 лет
+            и скидка 10% при онлайн-записи.
           </p>
           <div class="actions">
             <a class="btn btn-primary" href="#calc">Рассчитать цену</a>
@@ -604,7 +868,7 @@
           <div class="stats">
             <div><b>5.0</b> рейтинг на картах</div>
             <div><b>5 лет</b> гарантия на плёнку</div>
-            <div><b>3</b> бренда плёнки</div>
+            <div><b>167</b> отзывов на Яндексе</div>
           </div>
         </div>
 
@@ -646,39 +910,188 @@
         </div>
       </div>
 
+      <section id="why">
+        <p class="eyebrow">Почему нас выбирают</p>
+        <h2>Пять причин приехать именно на Киевскую</h2>
+        <p class="sub">
+          Все фото — из карточки AS Detailing на Яндекс Картах: наш бокс, наши мастера
+          и наши работы. Ничего не взято из интернета.
+        </p>
+
+        <div class="why">
+          <article class="why-card">
+            <div class="ph"><img src="./photos/box-entrance.jpg" alt="Въезд в бокс AS Detailing на Киевской" loading="lazy" width="576" height="1024" /></div>
+            <div class="txt">
+              <span class="src">Яндекс Карты · 5.0</span>
+              <b>167 отзывов и ни одной «серой» работы</b>
+              <p>Рейтинг 5.0 держится на реальных отзывах клиентов — их можно прочитать в карточке до записи.</p>
+            </div>
+          </article>
+
+          <article class="why-card">
+            <div class="ph"><img src="./photos/ppf-blue.jpg" alt="Оклейка кузова защитной плёнкой в боксе" loading="lazy" width="1024" height="533" /></div>
+            <div class="txt">
+              <span class="src">Свой бокс</span>
+              <b>Закрытое помещение, а не улица</b>
+              <p>Клеим и полируем в боксе: нет ветра, пыли и солнца — поэтому под плёнкой не остаётся соринок.</p>
+            </div>
+          </article>
+
+          <article class="why-card">
+            <div class="ph"><img src="./photos/ppf-process.jpg" alt="Мастер клеит антигравийную плёнку" loading="lazy" width="576" height="1024" /></div>
+            <div class="txt">
+              <span class="src">Материалы</span>
+              <b>Llumar · SunTek · Krytex</b>
+              <p>Работаем только с плёнками, которые не желтеют и не «плывут» на кромках. Гарантия до 5 лет по договору.</p>
+            </div>
+          </article>
+
+          <article class="why-card">
+            <div class="ph"><img src="./photos/polish-white.jpg" alt="Полировка крыла машинкой" loading="lazy" width="720" height="960" /></div>
+            <div class="txt">
+              <span class="src">Полировка</span>
+              <b>Машинная полировка с контролем ЛКП</b>
+              <p>Толщину лака замеряем до и после. Если слой тонкий — предложим безопасный вариант, а не «в ноль».</p>
+            </div>
+          </article>
+
+          <article class="why-card">
+            <div class="ph"><img src="./photos/interior-detail.jpg" alt="Химчистка салона автомобиля" loading="lazy" width="768" height="1024" /></div>
+            <div class="txt">
+              <span class="src">Салон</span>
+              <b>Химчистка с разбором и сушкой</b>
+              <p>Текстиль, кожа, пластик и потолок — отдельными составами. Машину отдаём сухой, без запаха химии.</p>
+            </div>
+          </article>
+
+          <article class="why-card">
+            <div class="ph"><img src="./photos/reflect.jpg" alt="Отражение на отполированном кузове" loading="lazy" width="960" height="960" /></div>
+            <div class="txt">
+              <span class="src">Честная смета</span>
+              <b>Цена фиксируется до работ</b>
+              <p>Считаем на осмотре и не меняем сумму по ходу. Онлайн-расчёт на сайте — предварительный, для ориентира.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section id="services">
         <p class="eyebrow">Услуги и цены</p>
-        <h2>Пять работ, которые закрывают кузов</h2>
+        <h2>Что делаем чаще всего</h2>
         <p class="sub">
-          Цены «от» для седана. Класс автомобиля учитывается в калькуляторе ниже,
-          итог мастер подтверждает после осмотра — до начала работ.
+          Пять работ, которые закрывают кузов и салон. Цены «от» для седана —
+          класс автомобиля учитывается в калькуляторе ниже.
         </p>
 
         <ul class="services">
-          <li data-service="risk">
-            <div class="row"><b>Оклейка зон риска полиуретаном</b><span class="price">от 45 000 ₽</span></div>
-            <span class="term">1–2 дня · Llumar / SunTek</span>
-            <button type="button" data-add="risk">+ Добавить в цену</button>
+          <li data-service="ppf-risk">
+            <div class="head">
+              <span class="ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.4 8.4-7 10-3.6-1.6-7-5-7-10V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>
+              </span>
+              <span>
+                <b>Оклейка зон риска полиуретаном</b>
+                <span class="term">1–2 дня · антигравийная плёнка (PPF)</span>
+              </span>
+            </div>
+            <ul class="feats">
+              <li>Полиуретановая плёнка на бампер, капот, крылья, пороги</li>
+              <li>Подготовка и обезжиривание поверхности</li>
+              <li>Подрезка по кромкам без снятия деталей</li>
+              <li>Гарантия на плёнку до 5 лет</li>
+            </ul>
+            <div class="foot">
+              <span class="price">от 45 000 ₽</span>
+              <button type="button" class="add" data-add="ppf-risk" data-cat="ppf">+ В цену</button>
+            </div>
           </li>
-          <li data-service="full">
-            <div class="row"><b>Полная оклейка кузова</b><span class="price">от 220 000 ₽</span></div>
-            <span class="term">5–7 дней · полиуретан</span>
-            <button type="button" data-add="full">+ Добавить в цену</button>
+
+          <li data-service="ppf-full">
+            <div class="head">
+              <span class="ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16l2-5 5-2h4l5 2 2 5v3H3v-3z" /><circle cx="7.5" cy="18" r="1.8" /><circle cx="16.5" cy="18" r="1.8" /></svg>
+              </span>
+              <span>
+                <b>Полная оклейка кузова</b>
+                <span class="term">5–7 дней · полиуретан или винил</span>
+              </span>
+            </div>
+            <ul class="feats">
+              <li>Весь кузов: все внешние элементы</li>
+              <li>Завальцовка кромок и обработка торцов</li>
+              <li>Снятие навесного оборудования при необходимости</li>
+              <li>Гарантия на плёнку до 5 лет</li>
+            </ul>
+            <div class="foot">
+              <span class="price">от 220 000 ₽</span>
+              <button type="button" class="add" data-add="ppf-full" data-cat="ppf">+ В цену</button>
+            </div>
           </li>
+
           <li data-service="ceramic">
-            <div class="row"><b>Полировка + 2 слоя керамики</b><span class="price">от 55 000 ₽</span></div>
-            <span class="term">2–3 дня · керамика 9H</span>
-            <button type="button" data-add="ceramic">+ Добавить в цену</button>
+            <div class="head">
+              <span class="ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3z" /><path d="M18 15l.9 2.2 2.1.8-2.1.8L18 21l-.9-2.2-2.1-.8 2.1-.8L18 15z" /></svg>
+              </span>
+              <span>
+                <b>Полировка + 2 слоя керамики</b>
+                <span class="term">2–3 дня · керамика 9H</span>
+              </span>
+            </div>
+            <ul class="feats">
+              <li>Мойка и глиняная очистка ЛКП</li>
+              <li>Абразивная полировка в 2–3 этапа</li>
+              <li>Обезжиривание и подготовка</li>
+              <li>Два слоя керамики + сушка в боксе</li>
+            </ul>
+            <div class="foot">
+              <span class="price">от 55 000 ₽</span>
+              <button type="button" class="add" data-add="ceramic" data-cat="polish">+ В цену</button>
+            </div>
           </li>
+
           <li data-service="interior">
-            <div class="row"><b>Детейлинг-химчистка салона</b><span class="price">от 18 000 ₽</span></div>
-            <span class="term">1–2 дня · профессиональная химия</span>
-            <button type="button" data-add="interior">+ Добавить в цену</button>
+            <div class="head">
+              <span class="ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-3a3 3 0 013-3h8a3 3 0 013 3v3" /><path d="M7 14V6a2 2 0 012-2h6a2 2 0 012 2v8" /><path d="M9 8h6" /></svg>
+              </span>
+              <span>
+                <b>Детейлинг-химчистка салона</b>
+                <span class="term">1–2 дня · профессиональная химия</span>
+              </span>
+            </div>
+            <ul class="feats">
+              <li>Химчистка текстиля и кожи</li>
+              <li>Удаление пятен и застарелых загрязнений</li>
+              <li>Очистка потолка и труднодоступных мест</li>
+              <li>Кондиционирование пластика и кожи</li>
+            </ul>
+            <div class="foot">
+              <span class="price">от 18 000 ₽</span>
+              <button type="button" class="add" data-add="interior" data-cat="salon">+ В цену</button>
+            </div>
           </li>
+
           <li data-service="chrome">
-            <div class="row"><b>Антихром</b><span class="price">от 25 000 ₽</span></div>
-            <span class="term">1–2 дня · плёнка глянец / мат</span>
-            <button type="button" data-add="chrome">+ Добавить в цену</button>
+            <div class="head">
+              <span class="ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15h16" /><path d="M6 15V9l3-3h6l3 3v6" /><circle cx="8" cy="18" r="1.6" /><circle cx="16" cy="18" r="1.6" /></svg>
+              </span>
+              <span>
+                <b>Антихром</b>
+                <span class="term">1–2 дня · плёнка глянец / мат</span>
+              </span>
+            </div>
+            <ul class="feats">
+              <li>Оклейка хромированных элементов</li>
+              <li>Молдинги, решётка, зеркала, оконные рамки</li>
+              <li>Глянец или мат по выбору</li>
+              <li>Аккуратная подрезка по контуру</li>
+            </ul>
+            <div class="foot">
+              <span class="price">от 25 000 ₽</span>
+              <button type="button" class="add" data-add="chrome" data-cat="extras">+ В цену</button>
+            </div>
           </li>
         </ul>
       </section>
@@ -687,28 +1100,24 @@
         <p class="eyebrow">Калькулятор</p>
         <h2>Соберите смету за 30 секунд</h2>
         <p class="sub">
-          Выберите услуги и класс автомобиля — цена пересчитается сразу.
-          Скидка 10% включается при онлайн-записи через WhatsApp.
+          Выберите раздел, отметьте услуги и класс автомобиля — цена пересчитается
+          сразу. Скидка 10% включается при онлайн-записи через WhatsApp.
         </p>
 
         <div class="calc">
-          <h3>1. Класс автомобиля</h3>
-          <p class="hint">Коэффициент умножается на стоимость услуг</p>
+          <h3>1. Раздел услуг</h3>
+          <p class="hint">Сверху выберите направление — ниже появятся услуги этого раздела</p>
+          <div class="tabs" id="tabs" role="tablist"></div>
+
+          <div class="pick" id="pick"></div>
+
+          <h3 style="margin-top: 20px">2. Класс автомобиля</h3>
+          <p class="hint">Коэффициент умножается на стоимость выбранных услуг</p>
           <div class="classes">
             <label><input type="radio" name="car" value="1" checked />Седан<small>длина до 4,8 м · ×1.00</small></label>
             <label><input type="radio" name="car" value="1.12" />Кроссовер<small>длина 4,5–4,9 м · ×1.12</small></label>
             <label><input type="radio" name="car" value="1.28" />Внедорожник<small>длина от 4,8 м · ×1.28</small></label>
             <label><input type="radio" name="car" value="1.45" />Премиум-купе<small>сложная геометрия · ×1.45</small></label>
-          </div>
-
-          <h3 style="margin-top: 20px">2. Услуги</h3>
-          <p class="hint">Можно выбрать несколько</p>
-          <div class="pick">
-            <label><input type="checkbox" value="45000" data-name="Оклейка зон риска полиуретаном" />Оклейка зон риска<span class="p">45 000 ₽</span></label>
-            <label><input type="checkbox" value="220000" data-name="Полная оклейка кузова" />Полная оклейка кузова<span class="p">220 000 ₽</span></label>
-            <label><input type="checkbox" value="55000" data-name="Полировка + 2 слоя керамики" />Полировка + керамика<span class="p">55 000 ₽</span></label>
-            <label><input type="checkbox" value="18000" data-name="Детейлинг-химчистка салона" />Химчистка салона<span class="p">18 000 ₽</span></label>
-            <label><input type="checkbox" value="25000" data-name="Антихром" />Антихром<span class="p">25 000 ₽</span></label>
           </div>
 
           <label class="online">
@@ -717,7 +1126,8 @@
           </label>
 
           <div class="total">
-            <div class="total-line"><span>Услуги (седан)</span><b id="sum">0 ₽</b></div>
+            <div class="total-line"><span>Выбрано услуг</span><b id="cnt">0</b></div>
+            <div class="total-line"><span>Стоимость по прайсу (седан)</span><b id="sum">0 ₽</b></div>
             <div class="total-line"><span>Коэффициент класса</span><b id="coef">×1.00</b></div>
             <div class="total-line discount" id="discount-row" hidden><span>Скидка 10% онлайн</span><b id="discount">−0 ₽</b></div>
             <div class="grand"><span>Итого</span><b id="total">0 ₽</b></div>
@@ -728,10 +1138,47 @@
             <a class="btn" href="tel:+79853688532">+7 985 368-85-32</a>
           </div>
           <p class="calc-note">
-            Расчёт предварительный. Финальную сумму мастер подтверждает после
-            осмотра автомобиля — до начала работ.
+            Расчёт предварительный: суммы «по запросу» мастер считает на осмотре.
+            Финальную стоимость подтверждаем до начала работ.
           </p>
         </div>
+      </section>
+
+      <section id="reviews">
+        <p class="eyebrow">Отзывы</p>
+        <h2>Что пишут клиенты</h2>
+        <p class="sub">
+          Три отзыва из карточки на Яндекс Картах — без правок и выдумок.
+        </p>
+
+        <div class="reviews">
+          <article class="review">
+            <div class="who">Антонина Т <span>29 ноября</span></div>
+            <p>
+              «Тут за разумные деньги мне оклеили машину качественной плёнкой,
+              дали гарантию и сделали антидождь в подарок. Работа выполнена
+              отлично, придраться мне не к чему».
+            </p>
+          </article>
+          <article class="review">
+            <div class="who">Natali <span>17 ноября</span></div>
+            <p>
+              «Спасибо большое ребятам, делаю у них химчистку на вторую машину.
+              Всё отлично, и цены хорошие».
+            </p>
+          </article>
+          <article class="review">
+            <div class="who">Олег <span>22 октября</span></div>
+            <p>
+              «Сервис на высшем уровне! Все сотрудники очень приятные,
+              буду сюда ездить!»
+            </p>
+          </article>
+        </div>
+        <p class="review-src">
+          Источник: карточка AS Detailing на Яндекс Картах · рейтинг 5.0 ·
+          <a href="https://yandex.ru/maps/org/55260727195/reviews/">все отзывы</a>
+        </p>
       </section>
 
       <section id="trust">
@@ -752,14 +1199,16 @@
           <p><b>Запись и вопросы</b></p>
           <p><a href="tel:+79853688532">+7 985 368-85-32</a></p>
           <p><a href="https://wa.me/79853688532">Написать в WhatsApp</a></p>
+          <p><a href="https://t.me/+79853688532">Telegram</a></p>
           <p>Москва, ул. Киевская, 14 стр. 7 · ежедневно 10:00–21:00</p>
         </div>
         <footer>
           © AS Detailing. Цены не являются публичной офертой: итоговая стоимость —
-          после осмотра автомобиля.
+          после осмотра автомобиля. Фотографии — из карточки организации
+          на Яндекс Картах.
           <div style="margin-top: 10px">
-            Эта версия сайта работает в любом браузере и без WebGL.
-            Полное приложение с анимациями: <a href="./app.html">asdetailing.github.io/app.html</a>
+            <a href="./app.html">Версия сайта с анимациями</a> ·
+            <a href="./check.html">Диагностика браузера</a>
           </div>
         </footer>
       </section>
@@ -771,16 +1220,71 @@
     </div>
 
     <script>
-      // Калькулятор. Если JS отключён — страница остаётся читаемой,
-      // а кнопки звонка и WhatsApp работают и без него.
+      /*
+        Каталог услуг — по карточке AS Detailing на Яндекс Картах.
+        price = null → стоимость считает мастер на осмотре («по запросу»).
+        Ровно те же суммы, что в карточках услуг выше, чтобы не расходились.
+      */
+      var CATALOG = [
+        {
+          id: 'ppf',
+          name: 'Оклейка',
+          items: [
+            { id: 'ppf-risk', name: 'Оклейка зон риска полиуретаном', note: 'PPF · бампер, капот, крылья, пороги', price: 45000 },
+            { id: 'ppf-full', name: 'Полная оклейка кузова', note: 'полиуретан или винил', price: 220000 },
+            { id: 'vinyl', name: 'Оклейка виниловой плёнкой', note: 'смена цвета, глянец / мат / сатин', price: null },
+            { id: 'ppf-glass', name: 'Бронирование стёкол и оптики', note: 'лобовое, фары', price: null }
+          ]
+        },
+        {
+          id: 'polish',
+          name: 'Полировка и керамика',
+          items: [
+            { id: 'ceramic', name: 'Полировка + 2 слоя керамики', note: 'керамика 9H', price: 55000 },
+            { id: 'polish', name: 'Восстановительная полировка кузова', note: '2–3 этапа, с замером ЛКП', price: null },
+            { id: 'polish-glass', name: 'Полировка стёкол', note: 'убираем царапины и мутность', price: null },
+            { id: 'wax', name: 'Нанесение защитного воска', note: 'на 2–3 месяца', price: null }
+          ]
+        },
+        {
+          id: 'salon',
+          name: 'Салон и мойка',
+          items: [
+            { id: 'interior', name: 'Детейлинг-химчистка салона', note: 'текстиль, кожа, пластик, потолок', price: 18000 },
+            { id: 'wash', name: 'Детейлинг-мойка кузова', note: 'двухфазная, с обезжириванием', price: null },
+            { id: 'leather', name: 'Ремонт и перетяжка кожи', note: 'руль, сиденья, панели', price: null }
+          ]
+        },
+        {
+          id: 'extras',
+          name: 'Антихром и колёса',
+          items: [
+            { id: 'chrome', name: 'Антихром', note: 'молдинги, решётка, зеркала, рамки', price: 25000 },
+            { id: 'wheels', name: 'Полировка и обслуживание дисков', note: '4 диска', price: null }
+          ]
+        },
+        {
+          id: 'more',
+          name: 'Дополнительно',
+          items: [
+            { id: 'dents', name: 'Удаление вмятин без покраски', note: 'PDR, по количеству и размеру', price: null },
+            { id: 'tint', name: 'Тонировка', note: 'стёкла, задняя полусфера', price: null },
+            { id: 'sound', name: 'Шумоизоляция', note: 'двери, арки, днище', price: null }
+          ]
+        }
+      ];
+
       (function () {
         var PHONE = '79853688532';
+        var CLASS_NAMES = { '1': 'Седан', '1.12': 'Кроссовер', '1.28': 'Внедорожник', '1.45': 'Премиум-купе' };
         var fmt = function (n) {
           return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
         };
-        var boxes = [].slice.call(document.querySelectorAll('.pick input[type=checkbox]'));
+        var tabsEl = document.getElementById('tabs');
+        var pickEl = document.getElementById('pick');
         var radios = [].slice.call(document.querySelectorAll('input[name=car]'));
         var online = document.getElementById('online');
+        var elCnt = document.getElementById('cnt');
         var elSum = document.getElementById('sum');
         var elCoef = document.getElementById('coef');
         var elTotal = document.getElementById('total');
@@ -788,56 +1292,159 @@
         var elDiscountRow = document.getElementById('discount-row');
         var wa = document.getElementById('wa');
 
+        var selected = {};       // id -> true
+        var activeCat = CATALOG[0].id;
+
+        function allItems() {
+          var out = [];
+          CATALOG.forEach(function (c) {
+            c.items.forEach(function (i) {
+              out.push({ cat: c, item: i });
+            });
+          });
+          return out;
+        }
+
+        function findItem(id) {
+          var found = null;
+          allItems().forEach(function (e) {
+            if (e.item.id === id) found = e;
+          });
+          return found;
+        }
+
+        function countIn(cat) {
+          var n = 0;
+          cat.items.forEach(function (i) { if (selected[i.id]) n++; });
+          return n;
+        }
+
+        function renderTabs() {
+          tabsEl.innerHTML = '';
+          CATALOG.forEach(function (cat) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'tab' + (cat.id === activeCat ? ' on' : '');
+            b.setAttribute('role', 'tab');
+            b.setAttribute('aria-selected', cat.id === activeCat ? 'true' : 'false');
+            b.innerHTML = cat.name + (countIn(cat) ? '<span class="n">' + countIn(cat) + '</span>' : '');
+            b.addEventListener('click', function () {
+              activeCat = cat.id;
+              renderTabs();
+              renderPick();
+            });
+            tabsEl.appendChild(b);
+            if (cat.id === activeCat && b.scrollIntoView) {
+              b.scrollIntoView({ inline: 'center', block: 'nearest' });
+            }
+          });
+        }
+
+        function renderPick() {
+          var cat = CATALOG.filter(function (c) { return c.id === activeCat; })[0];
+          pickEl.innerHTML = '';
+          cat.items.forEach(function (item) {
+            var label = document.createElement('label');
+            var cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.value = item.id;
+            cb.checked = !!selected[item.id];
+            cb.addEventListener('change', function () {
+              if (cb.checked) selected[item.id] = true;
+              else delete selected[item.id];
+              recalc();
+              renderTabs();
+            });
+            var t = document.createElement('span');
+            t.className = 't';
+            t.innerHTML = item.name + '<small>' + item.note + '</small>';
+            var p = document.createElement('span');
+            p.className = 'p' + (item.price ? '' : ' q');
+            p.textContent = item.price ? fmt(item.price) : 'по запросу';
+            label.appendChild(cb);
+            label.appendChild(t);
+            label.appendChild(p);
+            pickEl.appendChild(label);
+          });
+        }
+
         function recalc() {
           var coef = 1;
+          var coefKey = '1';
           radios.forEach(function (r) {
-            if (r.checked) coef = parseFloat(r.value);
+            if (r.checked) { coef = parseFloat(r.value); coefKey = r.value; }
           });
 
           var base = 0;
-          var names = [];
-          boxes.forEach(function (b) {
-            if (b.checked) {
-              base += parseInt(b.value, 10);
-              names.push(b.getAttribute('data-name'));
-            }
+          var count = 0;
+          var picked = [];
+          var quotes = [];
+          allItems().forEach(function (e) {
+            if (!selected[e.item.id]) return;
+            count++;
+            picked.push(e.item.name);
+            if (e.item.price) base += e.item.price;
+            else quotes.push(e.item.name);
           });
 
           var withCoef = base * coef;
           var discount = online.checked ? withCoef * 0.1 : 0;
           var total = Math.round((withCoef - discount) / 500) * 500;
 
+          elCnt.textContent = String(count);
           elSum.textContent = fmt(base);
           elCoef.textContent = '×' + coef.toFixed(2);
           elDiscountRow.hidden = !online.checked || base === 0;
           elDiscount.textContent = '−' + fmt(discount);
-          elTotal.textContent = fmt(total);
+          elTotal.textContent = base === 0 && quotes.length ? 'по запросу' : fmt(total);
 
-          var text =
-            'Здравствуйте! Расчёт на сайте AS Detailing:\n' +
-            (names.length ? names.map(function (n) { return '• ' + n; }).join('\n') : '• услуги не выбраны') +
-            '\nИтого: ' + fmt(total) + (online.checked ? ' (со скидкой 10% за онлайн-запись)' : '') +
-            '\nПодскажите, пожалуйста, когда можно приехать на осмотр.';
-          wa.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(text);
+          var lines = ['Здравствуйте! Расчёт на сайте AS Detailing:'];
+          lines.push('Класс: ' + (CLASS_NAMES[coefKey] || 'Седан'));
+          if (picked.length) {
+            lines.push('Услуги:');
+            picked.forEach(function (n) { lines.push('• ' + n); });
+          } else {
+            lines.push('Услуги пока не выбраны.');
+          }
+          if (base > 0) {
+            lines.push(
+              'Предварительно: ' + fmt(total) +
+              (online.checked ? ' (со скидкой 10% за онлайн-запись)' : '')
+            );
+          }
+          if (quotes.length) {
+            lines.push('Уточните стоимость: ' + quotes.join(', '));
+          }
+          lines.push('Когда можно приехать на осмотр?');
+          wa.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(lines.join('\n'));
         }
 
-        boxes.forEach(function (b) { b.addEventListener('change', recalc); });
         radios.forEach(function (r) { r.addEventListener('change', recalc); });
         online.addEventListener('change', recalc);
 
-        // «Добавить в цену» на карточке услуги: включает её в расчёт и ведёт к калькулятору
-        var map = { risk: '45000', full: '220000', ceramic: '55000', interior: '18000', chrome: '25000' };
+        // «+ В цену» на карточке услуги: включает услугу, открывает нужный раздел
+        // и ведёт к калькулятору.
         [].slice.call(document.querySelectorAll('[data-add]')).forEach(function (btn) {
           btn.addEventListener('click', function () {
-            var price = map[btn.getAttribute('data-add')];
-            boxes.forEach(function (b) {
-              if (b.value === price) b.checked = true;
-            });
-            recalc();
+            var id = btn.getAttribute('data-add');
+            var catId = btn.getAttribute('data-cat');
+            var found = findItem(id);
+            if (found) {
+              selected[id] = true;
+              activeCat = catId || found.cat.id;
+              renderTabs();
+              renderPick();
+              recalc();
+              var label = btn.textContent;
+              btn.textContent = '✓ В цене';
+              setTimeout(function () { btn.textContent = label; }, 2200);
+            }
             document.getElementById('calc').scrollIntoView({ behavior: 'smooth', block: 'start' });
           });
         });
 
+        renderTabs();
+        renderPick();
         recalc();
       })();
     </script>
