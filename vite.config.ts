@@ -35,6 +35,12 @@ export default defineConfig({
     sourcemap: false,
     chunkSizeWarningLimit: 1400,
     rollupOptions: {
+      // Полное React-приложение собирается в dist/app.html.
+      // Главная страница (dist/index.html) — статичная public/index.html
+      // с калькулятором на чистом JS: работает в любом браузере.
+      input: {
+        app: 'app.html',
+      },
       output: {
         manualChunks(id: string) {
           if (id.includes('node_modules')) {
