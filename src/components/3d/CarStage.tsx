@@ -25,28 +25,40 @@ import CarModel, { CAR_MODEL_URL, ModelErrorBoundary } from './CarModel';
 
 type ModelState = 'checking' | 'ready' | 'missing';
 
+/**
+ * Результат HEAD-проверки кэшируется на уровне модуля:
+ * на странице две сцены (hero + студия), и без кэша файл опрашивался
+ * бы дважды, а в консоли и сети появлялись лишние 404.
+ */
+const probeCache = new Map<string, Promise<ModelState>>();
+
+function probeModel(url: string): Promise<ModelState> {
+  const cached = probeCache.get(url);
+  if (cached) return cached;
+
+  const request = fetch(url, { method: 'HEAD' })
+    .then((response): ModelState => {
+      const type = response.headers.get('content-type') ?? '';
+      const isHtml = type.includes('text/html');
+      return response.ok && !isHtml ? 'ready' : 'missing';
+    })
+    .catch((): ModelState => 'missing');
+
+  probeCache.set(url, request);
+  return request;
+}
+
 function useModelAvailability(url: string): ModelState {
   const [state, setState] = useState<ModelState>('checking');
 
   useEffect(() => {
     let cancelled = false;
-    const controller = new AbortController();
-
     // HEAD-проверка: не тянем модель целиком, только выясняем, есть ли файл
-    fetch(url, { method: 'HEAD', signal: controller.signal })
-      .then((response) => {
-        if (cancelled) return;
-        const type = response.headers.get('content-type') ?? '';
-        const isHtml = type.includes('text/html');
-        setState(response.ok && !isHtml ? 'ready' : 'missing');
-      })
-      .catch(() => {
-        if (!cancelled) setState('missing');
-      });
-
+    probeModel(url).then((next) => {
+      if (!cancelled) setState(next);
+    });
     return () => {
       cancelled = true;
-      controller.abort();
     };
   }, [url]);
 
