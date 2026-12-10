@@ -38,14 +38,6 @@ export default defineConfig({
       output: {
         manualChunks(id: string) {
           if (id.includes('node_modules')) {
-            if (
-              id.includes('three') ||
-              id.includes('@react-three') ||
-              id.includes('troika') ||
-              id.includes('maath')
-            ) {
-              return 'three';
-            }
             if (id.includes('framer-motion') || id.includes('motion-dom') || id.includes('motion-utils')) {
               return 'motion';
             }

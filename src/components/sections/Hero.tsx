@@ -1,17 +1,10 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, MapPin, ShieldCheck, Sparkles, Star } from 'lucide-react';
-import { lazy, Suspense } from 'react';
-import SafeRender from '../ui/SafeRender';
-import { MobileStageFallback, StageFallback } from './HeroStageFallback';
-import { useMediaQuery } from '../../hooks/useMediaQuery';
+import { HeroCarSvg } from './HeroSilhouette';
 import ShimmerButton from '../ui/ShimmerButton';
 import Spotlight from '../ui/Spotlight';
 import { CONTACTS } from '../../data/services';
 import { telHref } from '../../lib/format';
-
-// Сцену в hero грузим только на широких экранах: на телефоне второй
-// WebGL-контекст не нужен, там силуэт-SVG и полноценная студия ниже.
-const CarStage = lazy(() => import('../3d/CarStage'));
 
 const STATS = [
   { value: '5.0', label: 'рейтинг на картах', icon: Star },
@@ -20,8 +13,6 @@ const STATS = [
 ];
 
 export default function Hero() {
-  const wideScreen = useMediaQuery('(min-width: 1024px)');
-
   return (
     <section id="top" className="relative overflow-hidden pt-24 sm:pt-28 lg:pt-32">
       {/* Фоновая сетка + тёплое свечение сверху */}
@@ -124,30 +115,26 @@ export default function Hero() {
           </motion.dl>
         </div>
 
-        {/* 3D-сцена */}
+        {/* Визуальный акцент: каркасный силуэт (3D-сцена убрана) */}
         <div className="relative">
           <Spotlight className="rounded-[2rem]" size={560} color="rgba(245,158,11,0.14)">
             <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-white/[0.05] to-transparent">
-              {wideScreen ? (
-                <SafeRender name="hero-3d" fallback={<MobileStageFallback />}>
-                  <Suspense fallback={<StageFallback />}>
-                    <CarStage />
-                  </Suspense>
-                </SafeRender>
-              ) : (
-                <MobileStageFallback />
-              )}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink to-transparent" />
+              <div className="relative grid h-[340px] place-items-center bg-grid-faint bg-[size:44px_44px] px-4 sm:h-[400px]">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_55%,rgba(245,158,11,0.12),transparent_70%)]"
+                />
+                <div className="relative w-full max-w-md">
+                  <HeroCarSvg />
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-white/[0.07] bg-white/[0.02] px-4 py-3 text-center text-[10.5px] uppercase tracking-[0.18em] text-white/35">
+                <span className="text-amber/80">Плёнка на зоны риска</span>
+                <span aria-hidden="true" className="text-white/20">·</span>
+                <span>бампер · капот · крылья · пороги</span>
+              </div>
             </div>
           </Spotlight>
-
-          {/* Подпись-плашка поверх сцены */}
-          <div className="pointer-events-none absolute -bottom-4 right-4 hidden rounded-2xl border border-white/10 bg-ink/85 px-4 py-3 backdrop-blur-xl sm:block">
-            <p className="text-[10px] uppercase tracking-[0.22em] text-white/35">Зоны риска</p>
-            <p className="mt-1 text-[13px] font-semibold text-white">
-              Бампер · капот · крылья · пороги
-            </p>
-          </div>
         </div>
       </div>
     </section>

@@ -1,38 +1,31 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Hand, Maximize2, MousePointerClick, Rotate3d } from 'lucide-react';
-import CarStage from '../3d/CarStage';
-import SafeRender from '../ui/SafeRender';
-import { MobileStageFallback } from './HeroStageFallback';
+import { Clock, ShieldCheck, Sparkles } from 'lucide-react';
 import Reveal from '../ui/Reveal';
 import SectionHeading from '../ui/SectionHeading';
-import BorderBeam from '../ui/BorderBeam';
 import { RISK_ZONES } from '../../data/services';
 
 const HINTS = [
-  { icon: Rotate3d, title: 'Вращение', text: 'Мышью или пальцем — полный оборот на 360°' },
-  { icon: Maximize2, title: 'Зум', text: 'Колесо или щипок — до деталей кузова' },
-  { icon: MousePointerClick, title: 'Без переходов', text: 'Сцена грузится сразу, без клика «запустить 3D»' },
+  { icon: ShieldCheck, title: 'Гарантия 5 лет', text: 'На полиуретан — по договору, без «звёздочек»' },
+  { icon: Clock, title: 'Сроки', text: 'Зоны риска — 1–2 дня, полная оклейка — 5–7 дней' },
+  { icon: Sparkles, title: 'Материалы', text: 'Llumar, SunTek, Krytex — держим в наличии' },
 ];
 
 export default function Garage() {
-  const [fullscreen, setFullscreen] = useState(false);
-
   return (
     <section id="garage" className="relative py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <Reveal>
             <SectionHeading
-              eyebrow="3D-студия"
+              eyebrow="Зоны риска"
               title={
                 <>
-                  Рассмотрите кузов
+                  Что закрываем
                   <br />
-                  до записи
+                  плёнкой
                 </>
               }
-              description="Интерактивная студийная сцена: мягкий верхний свет, отражения на полу и подсвеченные зоны риска. Вращайте автомобиль, чтобы понять, какие элементы закрывает полиуретан."
+              description="Полиуретан ставим на элементы, которые первыми получают сколы и потёртости. Ниже — базовый набор; остальное добираем по состоянию кузова на осмотре."
             />
           </Reveal>
 
@@ -52,26 +45,53 @@ export default function Garage() {
 
         <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-[1fr_320px]">
           <Reveal>
-            <BorderBeam className="rounded-[1.75rem]" duration={9} alwaysOn>
-              <div
-                className={
-                  fullscreen
-                    ? 'fixed inset-0 z-40 bg-ink'
-                    : 'glass relative overflow-hidden rounded-[1.75rem]'
-                }
-              >
-                <SafeRender name="garage-3d" fallback={<MobileStageFallback />}>
-                  <CarStage />
-                </SafeRender>
-                <button
-                  type="button"
-                  onClick={() => setFullscreen((v) => !v)}
-                  className="absolute right-4 top-4 z-30 rounded-full border border-white/15 bg-black/50 px-4 py-2 text-[12px] font-semibold text-white/80 backdrop-blur transition-colors hover:border-amber/50 hover:text-amber"
-                >
-                  {fullscreen ? 'Закрыть' : 'На весь экран'}
-                </button>
+            <div className="glass relative overflow-hidden rounded-[1.75rem] p-6 sm:p-9">
+              <div className="grid gap-6 sm:grid-cols-[1.1fr_0.9fr] sm:items-center">
+                <div>
+                  <p className="eyebrow">
+                    <span className="h-px w-6 bg-amber/70" />
+                    Как работаем
+                  </p>
+                  <h3 className="mt-4 text-[clamp(1.5rem,3vw,2.1rem)] font-semibold leading-tight text-white">
+                    Закрытый бокс на Киевской
+                  </h3>
+                  <p className="mt-3 max-w-md text-[13px] leading-relaxed text-white/50">
+                    Машину принимаем по осмотру: фиксируем состояние кузова,
+                    согласуем набор элементов и только потом режем плёнку.
+                    Работаем без спешки и без «пакетов вслепую».
+                  </p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {RISK_ZONES.map((zone) => (
+                      <li
+                        key={zone}
+                        className="rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-[12px] text-white/60"
+                      >
+                        {zone}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-5">
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-white/30">
+                    Материалы
+                  </p>
+                  <p className="mt-2 text-[15px] font-semibold text-white">
+                    Llumar · SunTek · Krytex
+                  </p>
+                  <div className="mt-4 hairline" />
+                  <p className="mt-4 text-[12.5px] leading-relaxed text-white/45">
+                    Гарантия на плёнку — до 5 лет. Сроки: зоны риска — 1–2 дня,
+                    полная оклейка — 5–7 дней.
+                  </p>
+                  <a
+                    href="#calculator"
+                    className="mt-4 inline-flex items-center gap-2 text-[12.5px] font-semibold text-amber"
+                  >
+                    Посчитать оклейку <span aria-hidden="true">→</span>
+                  </a>
+                </div>
               </div>
-            </BorderBeam>
+            </div>
           </Reveal>
 
           <div className="flex flex-col gap-3">
@@ -92,11 +112,11 @@ export default function Garage() {
             <Reveal delay={0.28}>
               <div className="glass-soft mt-1 p-4">
                 <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-white/35">
-                  <Hand size={12} className="text-amber/70" /> Мобильные жесты
+                  <ShieldCheck size={12} className="text-amber/70" /> Приёмка по осмотру
                 </p>
                 <p className="mt-2 text-[12px] leading-relaxed text-white/45">
-                  Одно касание и перетаскивание вращает модель, два пальца — масштаб.
-                  Если включён режим экономии движения, авто-вращение отключается.
+                  Приезжаете на Киевскую — смотрим кузов, показываем образцы плёнки
+                  и фиксируем смету до начала работ. Цена не меняется по ходу.
                 </p>
               </div>
             </Reveal>

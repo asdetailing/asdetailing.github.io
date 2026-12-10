@@ -9,9 +9,8 @@ import Footer, { MobileCallBar } from './components/sections/Footer';
 import { CalculatorProvider } from './hooks/useCalculator';
 
 /**
- * 3D-блок грузим лениво: three.js тяжёлый, и первый экран не должен
- * ждать загрузки сцены. Suspense-заглушка повторяет пропорции сцены,
- * чтобы не было скачка layout.
+ * Блок «зоны риска» грузим лениво: он ниже первого экрана.
+ * Сам three.js из бандла исключён — 3D-сцена убрана.
  */
 const Garage = lazy(() => import('./components/sections/Garage'));
 

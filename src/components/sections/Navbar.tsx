@@ -5,7 +5,7 @@ import { CONTACTS } from '../../data/services';
 import { telHref } from '../../lib/format';
 
 const NAV = [
-  { href: '#garage', label: '3D-студия' },
+  { href: '#garage', label: 'Зоны риска' },
   { href: '#services', label: 'Услуги' },
   { href: '#calculator', label: 'Калькулятор' },
   { href: '#trust', label: 'Гарантии' },

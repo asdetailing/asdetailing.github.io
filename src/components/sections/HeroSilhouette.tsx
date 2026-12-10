@@ -1,23 +1,8 @@
 /**
- * Заглушки 3D-сцены в hero.
- *
- * Сцена в первом экране грузится лениво и только на широких экранах.
- * На мобильных второй WebGL-контекст не поднимаем: вместо него —
- * каркасный SVG-силуэт авто в том же стиле (янтарные линии, подиум).
+ * Каркасный силуэт автомобиля (чистый SVG).
+ * Используется в hero вместо 3D-сцены: работает без WebGL,
+ * весит пару килобайт и не тормозит на телефонах.
  */
-
-export function StageFallback() {
-  return (
-    <div className="relative grid h-[420px] w-full place-items-center sm:h-[520px] lg:h-[600px]">
-      <div className="flex flex-col items-center gap-3 text-center">
-        <span className="h-10 w-10 animate-pulse rounded-full border border-amber/40 bg-amber/10" />
-        <span className="text-[11px] uppercase tracking-[0.22em] text-white/30">
-          Загрузка 3D-студии
-        </span>
-      </div>
-    </div>
-  );
-}
 
 /** Каркасный силуэт автомобиля — чистый SVG, без WebGL */
 export function HeroCarSvg() {
@@ -65,18 +50,3 @@ export function HeroCarSvg() {
   );
 }
 
-/** Мобильная версия: SVG-силуэт + подпись вместо WebGL-сцены */
-export function MobileStageFallback() {
-  return (
-    <div className="grid h-[420px] place-items-center px-4 sm:h-[520px]">
-      <div className="w-full max-w-md opacity-90">
-        <HeroCarSvg />
-        <p className="mt-2 text-center text-[11px] leading-relaxed text-white/30">
-          Силуэт зон риска: бампер, капот, крылья, пороги.
-          <br />
-          Интерактивная 3D-студия — ниже на странице.
-        </p>
-      </div>
-    </div>
-  );
-}

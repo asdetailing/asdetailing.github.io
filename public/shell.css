@@ -1,0 +1,150 @@
+/*
+ * Стили статичного шаблона (index.html).
+ * Отдельный файл, а не <style> в разметке: Tailwind вырезает неиспользуемые
+ * классы, и стили шаблона терялись — страница выглядела «без CSS» на iOS.
+ */
+
+.boot-error {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #0a0b0d;
+    color: #fff;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    text-align: center;
+  }
+  .boot-error[hidden] {
+    display: none;
+  }
+  .boot-error h2 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+  .boot-error p {
+    margin: 0 0 12px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .shell {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 22px 20px 40px;
+    text-align: left;
+  }
+  .shell-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 34px;
+  }
+  .shell-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .shell-head b {
+    display: block;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+  }
+  .shell-head small {
+    display: block;
+    margin-top: 3px;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: rgba(255, 255, 255, 0.35);
+  }
+  .shell-eyebrow {
+    margin: 0 0 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+  }
+  .shell h1 {
+    margin: 0;
+    font-size: clamp(30px, 9vw, 46px);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    color: #fff;
+  }
+  .shell-lead {
+    margin: 18px 0 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.55);
+  }
+  .shell-actions {
+    display: flex;
+    gap: 10px;
+    margin: 26px 0 8px;
+    flex-wrap: wrap;
+  }
+  .shell-btn {
+    flex: 1 1 160px;
+    text-align: center;
+    padding: 14px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .shell-btn-primary {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #0a0b0d;
+  }
+  .shell-list {
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .shell-list li {
+    padding: 13px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .shell-list b {
+    color: #fff;
+    font-weight: 600;
+  }
+  .shell-meta {
+    margin: 24px 0 0;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.4);
+  }
+  .shell-meta a {
+    color: #f59e0b;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .boot-error a {
+    color: #f59e0b;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+/* шаблон скрывается только после успешного старта React */
+#static-shell { display: block; }
+.app-ready #static-shell { display: none; }

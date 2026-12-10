@@ -78,7 +78,7 @@ export default function Footer() {
             <p className="text-[10px] uppercase tracking-[0.22em] text-white/30">Навигация</p>
             <ul className="mt-4 space-y-2.5">
               {[
-                ['#garage', '3D-студия'],
+                ['#garage', 'Зоны риска'],
                 ['#calculator', 'Калькулятор'],
                 ['#trust', 'Гарантии'],
                 ['#contacts', 'Контакты'],
